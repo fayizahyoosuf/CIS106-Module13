@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Player Batting Averages"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-30 11:02:36 AM"/>
+        <attribute name="created" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTE6MDA6MzAgQU07MjkwMA=="/>
+        <attribute name="edited" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTE6MDI6MzYgQU07MTszMDE2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="names" type="String" array="True" size="10"/>
+            <declare name="averages" type="Real" array="True" size="10"/>
+            <assign variable="names[0]" expression="&quot;Soto&quot;"/>
+            <assign variable="averages[0]" expression="0.288"/>
+            <assign variable="names[1]" expression="&quot;Judge&quot;"/>
+            <assign variable="averages[1]" expression="0.322"/>
+            <assign variable="names[2]" expression="&quot;Ohtani&quot;"/>
+            <assign variable="averages[2]" expression="0.310"/>
+            <assign variable="names[3]" expression="&quot;Betts&quot;"/>
+            <assign variable="averages[3]" expression="0.289"/>
+            <assign variable="names[4]" expression="&quot;Freeman&quot;"/>
+            <assign variable="averages[4]" expression="0.282"/>
+            <assign variable="names[5]" expression="&quot;Harper&quot;"/>
+            <assign variable="averages[5]" expression="0.285"/>
+            <assign variable="names[6]" expression="&quot;Guerrero&quot;"/>
+            <assign variable="averages[6]" expression="0.323"/>
+            <assign variable="names[7]" expression="&quot;Ramirez&quot;"/>
+            <assign variable="averages[7]" expression="0.279"/>
+            <assign variable="names[8]" expression="&quot;Witt&quot;"/>
+            <assign variable="averages[8]" expression="0.332"/>
+            <assign variable="names[9]" expression="&quot;Henderson&quot;"/>
+            <assign variable="averages[9]" expression="0.281"/>
+            <call expression="PrintPlayers(names, averages)"/>
+        </body>
+    </function>
+    <function name="PrintPlayers" type="None" variable="">
+        <parameters>
+            <parameter name="names" type="String" array="True"/>
+            <parameter name="averages" type="Real" array="True"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <output expression="&quot;Player Name | Batting Avg&quot;" newline="True"/>
+            <output expression="&quot;-------------------------&quot;" newline="True"/>
+            <for variable="i" start="0" end="9" direction="inc" step="1">
+                <output expression="names[i] &amp; &quot; | &quot; &amp; ToFixed(averages[i], 3)" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

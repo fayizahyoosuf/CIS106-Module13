@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Student Three Grades"/>
+        <attribute name="authors" value="Assistant"/>
+        <attribute name="about" value="Calculates student averages and class averages for three grades"/>
+        <attribute name="saved" value="2026-11-30 10:47:10 AM"/>
+        <attribute name="created" value="2026-11-30 10:45:00 AM"/>
+        <attribute name="edited" value="2026-11-30 10:45:00 AM"/>
+        <attribute name="edited" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTEtMzA7MTA6NDc6MTAgQU07MTszMDE2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="names" type="String" array="True" size="5"/>
+            <declare name="grade1" type="Real" array="True" size="5"/>
+            <declare name="grade2" type="Real" array="True" size="5"/>
+            <declare name="grade3" type="Real" array="True" size="5"/>
+            <declare name="studentAvg" type="Real" array="True" size="5"/>
+            <declare name="classAvg" type="Real" array="True" size="3"/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <assign variable="names[0]" expression="&quot;Alice&quot;"/>
+            <assign variable="names[1]" expression="&quot;Bob&quot;"/>
+            <assign variable="names[2]" expression="&quot;Charlie&quot;"/>
+            <assign variable="names[3]" expression="&quot;Diana&quot;"/>
+            <assign variable="names[4]" expression="&quot;Ethan&quot;"/>
+            <assign variable="grade1[0]" expression="92"/>
+            <assign variable="grade2[0]" expression="88"/>
+            <assign variable="grade3[0]" expression="95"/>
+            <assign variable="grade1[1]" expression="85"/>
+            <assign variable="grade2[1]" expression="80"/>
+            <assign variable="grade3[1]" expression="84"/>
+            <assign variable="grade1[2]" expression="78"/>
+            <assign variable="grade2[2]" expression="82"/>
+            <assign variable="grade3[2]" expression="80"/>
+            <assign variable="grade1[3]" expression="95"/>
+            <assign variable="grade2[3]" expression="91"/>
+            <assign variable="grade3[3]" expression="97"/>
+            <assign variable="grade1[4]" expression="88"/>
+            <assign variable="grade2[4]" expression="86"/>
+            <assign variable="grade3[4]" expression="90"/>
+            <for variable="i" start="0" end="4" direction="inc" step="1">
+                <assign variable="studentAvg[i]" expression="(grade1[i] + grade2[i] + grade3[i]) / 3.0"/>
+            </for>
+            <call expression="CalcClassAverages(grade1, grade2, grade3, classAvg)"/>
+            <output expression="&quot;Student Name | Grade 1 | Grade 2 | Grade 3 | Student Avg&quot;" newline="True"/>
+            <output expression="&quot;--------------------------------------------------------&quot;" newline="True"/>
+            <for variable="i" start="0" end="4" direction="inc" step="1">
+                <output expression="names[i] &amp; &quot; | &quot; &amp; grade1[i] &amp; &quot; | &quot; &amp; grade2[i] &amp; &quot; | &quot; &amp; grade3[i] &amp; &quot; | &quot; &amp; ToFixed(studentAvg[i], 2)" newline="True"/>
+            </for>
+            <output expression="&quot;--------------------------------------------------------&quot;" newline="True"/>
+            <output expression="&quot;Class Average | &quot; &amp; ToFixed(classAvg[0], 2) &amp; &quot; | &quot; &amp; ToFixed(classAvg[1], 2) &amp; &quot; | &quot; &amp; ToFixed(classAvg[2], 2)" newline="True"/>
+        </body>
+    </function>
+    <function name="CalcClassAverages" type="None" variable="">
+        <parameters>
+            <parameter name="g1" type="Real" array="True"/>
+            <parameter name="g2" type="Real" array="True"/>
+            <parameter name="g3" type="Real" array="True"/>
+            <parameter name="cAvg" type="Real" array="True"/>
+        </parameters>
+        <body>
+            <declare name="total1" type="Real" array="False" size=""/>
+            <declare name="total2" type="Real" array="False" size=""/>
+            <declare name="total3" type="Real" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <assign variable="total1" expression="0"/>
+            <assign variable="total2" expression="0"/>
+            <assign variable="total3" expression="0"/>
+            <for variable="j" start="0" end="4" direction="inc" step="1">
+                <assign variable="total1" expression="total1 + g1[j]"/>
+                <assign variable="total2" expression="total2 + g2[j]"/>
+                <assign variable="total3" expression="total3 + g3[j]"/>
+            </for>
+            <assign variable="cAvg[0]" expression="total1 / 5.0"/>
+            <assign variable="cAvg[1]" expression="total2 / 5.0"/>
+            <assign variable="cAvg[2]" expression="total3 / 5.0"/>
+        </body>
+    </function>
+</flowgorithm>
